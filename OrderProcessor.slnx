@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OrderProcessor.App/OrderProcessor.App.csproj" />
+    <Project Path="src/OrderProcessor.Core/OrderProcessor.Core.csproj" />
+    <Project Path="src/OrderProcessor.Guards/OrderProcessor.Guards.csproj" />
+  </Folder>
+</Solution>

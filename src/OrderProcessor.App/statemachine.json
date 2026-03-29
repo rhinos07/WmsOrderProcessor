@@ -1,0 +1,54 @@
+{
+  "states": [
+    { "id": "Neu",            "isInitial": true,  "isFinal": false },
+    { "id": "InBearbeitung",  "isInitial": false, "isFinal": false },
+    { "id": "Kommissioniert", "isInitial": false, "isFinal": false },
+    { "id": "Gesperrt",       "isInitial": false, "isFinal": false },
+    { "id": "Versendet",      "isInitial": false, "isFinal": false },
+    { "id": "Abgeschlossen",  "isInitial": false, "isFinal": true  },
+    { "id": "Fehler",         "isInitial": false, "isFinal": true  }
+  ],
+  "transitions": [
+    {
+      "from": "Neu",
+      "to": "InBearbeitung",
+      "priority": 1,
+      "guards": [
+        { "name": "AuftragVollstaendig" }
+      ]
+    },
+    {
+      "from": "InBearbeitung",
+      "to": "Gesperrt",
+      "priority": 1,
+      "guards": [
+        { "name": "SperreMerkmalGesetzt" }
+      ]
+    },
+    {
+      "from": "InBearbeitung",
+      "to": "Kommissioniert",
+      "priority": 2,
+      "guards": [
+        { "name": "AllePositionenKommissioniert" },
+        { "name": "MindestmengeErreicht", "parameters": { "minMenge": "2" } }
+      ]
+    },
+    {
+      "from": "Kommissioniert",
+      "to": "Versendet",
+      "priority": 1,
+      "guards": [
+        { "name": "VersandbereitschaftBestaetigt" }
+      ]
+    },
+    {
+      "from": "Versendet",
+      "to": "Abgeschlossen",
+      "priority": 1,
+      "guards": [
+        { "name": "Empfangsbestaetigung" }
+      ]
+    }
+  ]
+}
